@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清醒夢訓練室 Lucid Dream Trainer｜現實檢測・夢境日誌・MILD/WBTB</title>
+<style>
+:root{--bg:#0d1026;--card:#171b3d;--card2:#1e2350;--ink:#eceaff;--mut:#a7a8d8;--acc:#ffd166;--acc2:#8ecae6;--ok:#7bf1a8;--bad:#ff8fa3;--line:#343a75}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2b2f6e 0,var(--bg) 55%);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{padding:22px 16px 6px;max-width:960px;margin:auto}
+h1{margin:0;font-size:1.7rem;letter-spacing:.02em}
+h1 .en{color:var(--acc);font-size:1rem;display:block;letter-spacing:.18em;text-transform:uppercase}
+.sub{color:var(--mut);margin:.4em 0 0}
+main{max-width:960px;margin:auto;padding:12px 16px 40px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav.tabs button{flex:1 1 120px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#231a00;font-weight:700;border-color:var(--acc)}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h2{margin:.1em 0 .5em;font-size:1.2rem}
+.card h3{margin:.9em 0 .3em;font-size:1.02rem;color:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--acc)}
+.stat span{color:var(--mut);font-size:.85rem}
+button.act{background:var(--acc);color:#231a00;border:0;border-radius:10px;padding:10px 16px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;color:var(--acc2);border:1px solid var(--acc2);border-radius:10px;padding:9px 14px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.big{font-size:2.6rem;text-align:center;letter-spacing:.08em;padding:18px 8px;background:#0a0d22;border-radius:14px;border:1px dashed var(--line);min-height:96px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.big.text{font-size:1.35rem;letter-spacing:.02em}
+.feedback{min-height:1.6em;text-align:center;font-weight:700}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+label{display:block;margin:.6em 0 .2em;color:var(--mut);font-size:.92rem}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0a0d22;color:var(--ink);font-size:1rem}
+textarea{min-height:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--acc2);color:#06222e;font-weight:700}
+.entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card2)}
+.entry h4{margin:0 0 .2em}
+.entry .meta{color:var(--mut);font-size:.85rem}
+.badge{display:inline-block;background:var(--acc);color:#231a00;border-radius:6px;padding:0 7px;font-size:.8rem;font-weight:700;margin-left:6px}
+.tag{display:inline-block;border:1px solid var(--acc2);color:var(--acc2);border-radius:999px;padding:0 9px;font-size:.82rem;margin:2px 3px 0 0}
+.bar{height:12px;background:#0a0d22;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.signrow{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-size:.92rem}
+ol.steps li{margin:.35em 0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:.5em 0}
+.check input{width:auto;margin-top:5px;transform:scale(1.25)}
+.note{color:var(--mut);font-size:.9rem}
+.warn{border-left:4px solid var(--acc);padding:8px 12px;background:#241f08;border-radius:0 10px 10px 0}
+footer{max-width:960px;margin:auto;padding:0 16px 36px;color:var(--mut);font-size:.86rem}
+.dots{text-align:center;font-size:1.1rem;letter-spacing:.3em;color:var(--acc)}
+@media(max-width:560px){.big{font-size:2rem}.big.text{font-size:1.15rem}h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header>
+<h1><span class="en">Lucid Dream Trainer</span>🌙 清醒夢訓練室</h1>
+<p class="sub">現實檢測練習、夢境日誌與夢兆統計、MILD／WBTB 技巧說明——一個給夢境愛好者的教育型小工具。</p>
+</header>
+<main>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="drill" aria-selected="true">🧭 現實檢測</button>
+<button role="tab" data-tab="journal" aria-selected="false">📔 夢境日誌</button>
+<button role="tab" data-tab="stats" aria-selected="false">📊 統計與連續紀錄</button>
+<button role="tab" data-tab="tech" aria-selected="false">🛏️ 技巧說明</button>
+</nav>
+
+<section class="panel on" id="panel-drill">
+<div class="card">
+<h2>今日現實檢測</h2>
+<div class="grid">
+<div class="stat"><b id="rcToday">0</b><span>今日完成次數</span></div>
+<div class="stat"><b id="rcGoalStat">10</b><span>每日目標</span></div>
+<div class="stat"><b id="rcStreak">0</b><span>連續練習天數</span></div>
+<div class="stat"><b id="drillAcc">—</b><span>判讀練習正確率</span></div>
+</div>
+<div class="bar" style="margin-top:10px"><i id="rcBar" style="width:0%"></i></div>
+<p class="note">現實檢測（reality check）的想法是：白天養成認真確認「我是不是在做夢」的習慣，夢中也可能自動做出同樣動作而察覺。這是愛好者社群流傳的練習法，效果因人而異、科學證據有限，請當作趣味習慣養成。</p>
+</div>
+
+<div class="card">
+<h2>練習一：時鐘重讀</h2>
+<p class="note">夢中的文字與時鐘常在重看時改變。先看清楚時間，按「移開視線再看」，再判斷時間有沒有變。</p>
+<div class="big" id="clockFace">--:--</div>
+<p class="feedback" id="clockFb"></p>
+<button class="act" id="btnClockStart">開始：看時鐘</button>
+<button class="ghost" id="btnClockLook" disabled>移開視線再看 👀</button>
+<button class="ghost" id="btnClockSame" disabled>沒變</button>
+<button class="ghost" id="btnClockDiff" disabled>變了！</button>
+</div>
+
+<div class="card">
+<h2>練習二：文字重讀</h2>
+<p class="note">讀一遍句子，移開視線後再讀一次，判斷內容是否被偷偷改動。</p>
+<div class="big text" id="textFace">按開始顯示一句話</div>
+<p class="feedback" id="textFb"></p>
+<button class="act" id="btnTextStart">開始：讀句子</button>
+<button class="ghost" id="btnTextLook" disabled>移開視線再讀 👀</button>
+<button class="ghost" id="btnTextSame" disabled>沒變</button>
+<button class="ghost" id="btnTextDiff" disabled>變了！</button>
+</div>
+
+<div class="card">
+<h2>練習三：手指穿掌（引導式）</h2>
+<p class="note">經典現實檢測動作：把一根手指往另一手掌心推。清醒時當然穿不過去；重點是帶著「如果這是夢，它會穿過去」的認真預期去做。</p>
+<ol class="steps" id="palmSteps"></ol>
+<button class="act" id="btnPalm">完成一次手指穿掌 ✋</button>
+<span class="note" id="palmCount"></span>
+<h3>其他快速檢測</h3>
+<div class="chips" id="quickChecks"></div>
+<p class="note">點一下即記錄一次。捏鼻呼吸：捏住鼻子試著呼吸（夢中常仍能呼吸）；數手指：夢中的手常多一根或變形；開關燈：夢中燈光常不聽使喚。</p>
+</div>
+</section>
+
+<section class="panel" id="panel-journal">
+<div class="card">
+<h2>記錄一場夢</h2>
+<div class="row">
+<div><label for="fDate">日期</label><input type="date" id="fDate"></div>
+<div><label for="fVivid">鮮明度（1–5）</label>
+<select id="fVivid"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+<div><label for="fLucid">是否清醒夢？</label>
+<select id="fLucid"><option value="0">否</option><option value="1">是，我知道自己在做夢</option></select></div>
+</div>
+<label for="fTitle">標題</label><input id="fTitle" placeholder="例如：在老家飛起來">
+<label for="fText">夢境內容（醒來立刻寫，細節流失很快）</label>
+<textarea id="fText" placeholder="場景、人物、發生了什麼、情緒……"></textarea>
+<label>夢兆標籤（dream signs：夢裡反覆出現、或不合常理的元素）</label>
+<div class="chips" id="signChips"></div>
+<label for="fCustomSign">自訂標籤（用逗號分隔）</label>
+<input id="fCustomSign" placeholder="例如：考試, 遲到, 已故的親人">
+<p><button class="act" id="btnAddEntry">儲存夢境</button>
+<button class="ghost" id="btnExport">匯出 JSON</button>
+<button class="ghost" id="btnImport">匯入 JSON</button>
+<input type="file" id="fileImport" accept="application/json" hidden></p>
+<p class="feedback" id="journalFb"></p>
+</div>
+<div class="card">
+<h2>我的夢境日誌</h2>
+<label for="fSearch">搜尋（標題／內容／標籤）</label>
+<input id="fSearch" placeholder="輸入關鍵字篩選">
+<div id="entryList"></div>
+</div>
+</section>
+
+<section class="panel" id="panel-stats">
+<div class="card">
+<h2>日誌統計</h2>
+<div class="grid">
+<div class="stat"><b id="stTotal">0</b><span>夢境總數</span></div>
+<div class="stat"><b id="stLucid">0</b><span>清醒夢次數</span></div>
+<div class="stat"><b id="stRate">—</b><span>清醒夢比例</span></div>
+<div class="stat"><b id="stVivid">—</b><span>平均鮮明度</span></div>
+<div class="stat"><b id="stStreak">0</b><span>目前連續紀錄（天）</span></div>
+<div class="stat"><b id="stLongest">0</b><span>最長連續紀錄（天）</span></div>
+<div class="stat"><b id="stDays">0</b><span>有紀錄的天數</span></div>
+<div class="stat"><b id="stWeek">0</b><span>近 7 天夢境數</span></div>
+</div>
+<p class="dots" id="streakDots" aria-label="近十四天紀錄"></p>
+<p class="note">● 有紀錄　○ 無紀錄（由左至右：13 天前 → 今天）</p>
+</div>
+<div class="card">
+<h2>夢兆排行榜</h2>
+<p class="note">最常出現的夢兆，就是你在夢中最值得「起疑」的線索。下次在現實中遇到它，順手做一次現實檢測。</p>
+<div id="signStats"></div>
+</div>
+<div class="card">
+<h2>現實檢測統計</h2>
+<div class="grid">
+<div class="stat"><b id="stRcTotal">0</b><span>累計檢測次數</span></div>
+<div class="stat"><b id="stRcDays">0</b><span>練習天數</span></div>
+<div class="stat"><b id="stDrill">—</b><span>判讀正確／總題數</span></div>
+</div>
+<label for="fGoal">每日目標次數</label>
+<div class="row"><input type="number" id="fGoal" min="1" max="100" value="10">
+<button class="ghost" id="btnGoal">設定目標</button></div>
+</div>
+</section>
+
+<section class="panel" id="panel-tech">
+<div class="card">
+<h2>MILD：助記誘發清醒夢</h2>
+<p class="note">Mnemonic Induction of Lucid Dreams，由 Stephen LaBerge 提出。核心是「預先設定意圖」：睡前（或夜半醒來後）反覆想著下次做夢時要察覺自己在做夢。小型研究對其效果有初步支持，但成功率因人而異。</p>
+<div id="mildSteps"></div>
+</div>
+<div class="card">
+<h2>WBTB：睡醒再睡</h2>
+<p class="note">Wake Back To Bed：睡約 5–6 小時後短暫起床（20–60 分鐘），做些與清醒夢相關的事，再回床睡覺。後半夜 REM 睡眠較多，常與 MILD 搭配。</p>
+<div class="warn">⚠️ WBTB 會打斷睡眠，可能影響隔天精神與睡眠品質；失眠、睡眠呼吸中止等睡眠困擾者請勿嘗試，先諮詢醫師。不要在需要早起或開車的日子前一晚做。</div>
+<h3>WBTB 時間計算機</h3>
+<div class="row">
+<div><label for="fBed">上床時間</label><input type="time" id="fBed" value="23:30"></div>
+<div><label for="fAwake">起床停留（分鐘）</label><input type="number" id="fAwake" min="5" max="120" value="30"></div>
+</div>
+<p><button class="act" id="btnWbtb">計算鬧鐘時間</button></p>
+<div id="wbtbOut"></div>
+<div id="wbtbSteps" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<h2>證據與期待管理</h2>
+<p class="note">清醒夢本身有實驗室證據（受試者能在夢中以眼球訊號回報）。但各種「誘發技巧」的研究多為小樣本、自陳報告，效果不保證；日誌與現實檢測主要幫助回憶與覺察。把這裡當作認識自己夢境的趣味練習，而不是醫療或心理治療工具。若夢魘頻繁、睡眠受擾，請尋求專業協助。</p>
+</div>
+</section>
+</main>
+<footer>
+<p><strong>免責聲明：</strong>本頁為非營利的教育與興趣工具，不構成醫療、心理治療或睡眠醫學建議，也不保證能誘發清醒夢。技巧說明整理自公開的愛好者與研究文獻，證據強度有限。WBTB 等打斷睡眠的做法可能影響健康，睡眠困擾者請先諮詢醫師。所有日誌資料只儲存在你瀏覽器的 localStorage，不會上傳。</p>
+</footer>
+
+<script>
+"use strict";
+/* ============ core model (pure, testable) ============ */
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const pad=n=>String(n).padStart(2,"0");
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parseDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;
+  const d=new Date(+m[1],+m[2]-1,+m[3]);return (d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:null;}
+function addDays(s,n){const d=parseDate(s);if(!d)return null;d.setDate(d.getDate()+n);return todayStr(d);}
+function diffDays(a,b){const da=parseDate(a),db=parseDate(b);if(!da||!db)return NaN;
+  return Math.round((db-da)/86400000);}
+
+const SIGN_CATEGORIES=[
+ {id:"person",label:"人物",examples:["陌生人","已故親友","名人","自己變年輕"]},
+ {id:"place",label:"地點",examples:["老家","學校","陌生城市","會變形的房間"]},
+ {id:"action",label:"動作",examples:["飛行","墜落","被追趕","遲到趕路"]},
+ {id:"object",label:"物件",examples:["手機故障","時鐘亂跳","牙齒掉落","車子失控"]},
+ {id:"context",label:"情境",examples:["考試","公開演講","超自然現象","重複同一天"]}
+];
+const ALL_SIGNS=SIGN_CATEGORIES.flatMap(c=>c.examples);
+
+const SENTENCES=[
+ "月亮升起的時候，貓在屋頂上散步",
+ "火車穿過山洞，窗外下著細雨",
+ "圖書館的鐘敲了十二下，大家抬起頭",
+ "她把鑰匙放在藍色的信封裡面",
+ "海邊的燈塔每晚準時亮起綠光",
+ "小販推著車，賣著熱騰騰的豆漿",
+ "雨停之後，操場上出現一道彩虹",
+ "他夢見自己在雲朵上面寫日記"
+];
+const SWAPS=[["月亮","太陽"],["貓","狗"],["火車","公車"],["細雨","大雪"],["十二","三"],["藍色","紅色"],
+ ["綠光","紅光"],["豆漿","米漿"],["彩虹","晚霞"],["雲朵","屋頂"],["屋頂","橋上"],["山洞","隧道"]];
+
+function fmtClock(mins){mins=((mins%1440)+1440)%1440;return pad(Math.floor(mins/60))+":"+pad(mins%60);}
+/* A clock drill: first reading, then a second reading that either matches
+   or jumps by 7..180 minutes (dream clocks rarely tick normally). */
+function makeClockDrill(rng){
+  rng=rng||Math.random;
+  const first=Math.floor(rng()*1440);
+  const changed=rng()<0.6;
+  let second=first;
+  if(changed){const jump=7+Math.floor(rng()*174);second=(first+(rng()<0.5?jump:-jump)+1440)%1440;}
+  return {kind:"clock",first:fmtClock(first),second:fmtClock(second),changed};
+}
+function mutateSentence(s,rng){
+  const applicable=SWAPS.filter(([a])=>s.includes(a));
+  if(!applicable.length)return s+"。";
+  const [a,b]=applicable[Math.floor(rng()*applicable.length)];
+  return s.replace(a,b);
+}
+function makeTextDrill(rng){
+  rng=rng||Math.random;
+  const first=SENTENCES[Math.floor(rng()*SENTENCES.length)];
+  const changed=rng()<0.6;
+  const second=changed?mutateSentence(first,rng):first;
+  return {kind:"text",first,second,changed:second!==first};
+}
+
+let _id=0;
+function createEntry(input,now){
+  input=input||{};
+  const date=parseDate(input.date)?input.date:todayStr(now);
+  const vv=+input.vividness;
+  const vivid=Number.isFinite(vv)?Math.min(5,Math.max(1,Math.round(vv))):3;
+  const signs=[...new Set((input.signs||[]).map(s=>String(s).trim()).filter(Boolean))];
+  return {id:"e"+(++_id)+"-"+Date.now().toString(36),date,
+    title:String(input.title||"").trim()||"（無標題的夢）",
+    text:String(input.text||"").trim(),lucid:!!input.lucid,vividness:vivid,signs};
+}
+function validateEntry(e){
+  if(!e||!parseDate(e.date))return "日期格式不正確";
+  if(!String(e.title||"").trim()&&!String(e.text||"").trim())return "至少寫下標題或內容";
+  if(!(e.vividness>=1&&e.vividness<=5))return "鮮明度需為 1–5";
+  return null;
+}
+function signCounts(entries){
+  const counts=new Map();
+  for(const e of entries)for(const s of (e.signs||[]))counts.set(s,(counts.get(s)||0)+1);
+  return [...counts.entries()].map(([sign,count])=>({sign,count}))
+    .sort((a,b)=>b.count-a.count||a.sign.localeCompare(b.sign,"zh-Hant"));
+}
+/* Streaks over a set of YYYY-MM-DD strings. Current streak counts back from
+   today, or from yesterday if today has no entry yet (day not over). */
+function computeStreak(dateSet,today){
+  const set=dateSet instanceof Set?dateSet:new Set(dateSet);
+  let longest=0;
+  for(const d of set){ if(!set.has(addDays(d,-1))){ let len=0,cur=d;
+    while(set.has(cur)){len++;cur=addDays(cur,1);} if(len>longest)longest=len; } }
+  let current=0,cur=set.has(today)?today:addDays(today,-1);
+  while(set.has(cur)){current++;cur=addDays(cur,-1);}
+  return {current,longest};
+}
+function computeStats(entries,today){
+  today=today||todayStr();
+  const total=entries.length;
+  const lucid=entries.filter(e=>e.lucid).length;
+  const dates=new Set(entries.map(e=>e.date));
+  const streak=computeStreak(dates,today);
+  const last14=[];for(let i=13;i>=0;i--){const d=addDays(today,-i);last14.push({date:d,has:dates.has(d)});}
+  return {total,lucid,lucidRate:total?lucid/total:null,
+    avgVividness:total?entries.reduce((a,e)=>a+e.vividness,0)/total:null,
+    days:dates.size,currentStreak:streak.current,longestStreak:streak.longest,
+    last7:entries.filter(e=>{const d=diffDays(e.date,today);return d>=0&&d<7;}).length,
+    signs:signCounts(entries),last14};
+}
+/* WBTB: wake after 5 / 5.5 / 6 h of sleep, stay up `awakeMin`, back to bed. */
+function wbtbTimes(bedtime,awakeMin){
+  const m=/^(\d{1,2}):(\d{2})$/.exec(bedtime||"");if(!m)return null;
+  const bed=(+m[1])*60+(+m[2]);if(+m[1]>23||+m[2]>59)return null;
+  const awake=Math.min(180,Math.max(0,Math.round(+awakeMin)||0));
+  return [300,330,360].map(sleepMin=>({sleepHours:sleepMin/60,
+    wake:fmtClock(bed+sleepMin),backToBed:fmtClock(bed+sleepMin+awake)}));
+}
+const TECHNIQUES={
+ mild:["睡前回想最近一場夢的場景與夢兆","在心裡反覆默念：「下次做夢時，我會知道自己在做夢」","想像自己回到那場夢，發現夢兆並認出這是夢","帶著這個意圖入睡；夜半醒來時重複一次效果常更好"],
+ wbtb:["睡前設定鬧鐘：入睡後約 5–6 小時響起","起床離開床，開柔和的燈，停留 20–60 分鐘","閱讀清醒夢相關內容、回顧夢境日誌","回床後搭配 MILD 意圖入睡"],
+ palm:["舉起一隻手，掌心朝向自己","另一手食指對準掌心，認真預期它會穿過去","緩慢推向掌心，同時問自己：我是不是在做夢？","感受阻力——清醒時它會被擋住；夢中常直接穿過"]
+};
+const QUICK_CHECKS=["捏鼻呼吸","數手指","開關燈","看手掌紋路","跳起來看重力"];
+
+/* ============ state + persistence ============ */
+const LS_KEY="lucid-dream-trainer-v1";
+const state={entries:[],checks:{},drills:{correct:0,total:0,byKind:{}},goal:10,palm:0};
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+function load(){try{const raw=localStorage.getItem(LS_KEY);if(!raw)return;
+  const s=JSON.parse(raw);
+  if(Array.isArray(s.entries))state.entries=s.entries.filter(e=>!validateEntry(e));
+  if(s.checks&&typeof s.checks==="object")state.checks=s.checks;
+  if(s.drills)state.drills=s.drills;
+  if(s.goal>=1)state.goal=s.goal;
+  if(s.palm>=0)state.palm=s.palm;
+}catch(e){}}
+function addEntry(input){const e=createEntry(input);const err=validateEntry(e);
+  if(err)return {ok:false,error:err};state.entries.push(e);save();return {ok:true,entry:e};}
+function deleteEntry(id){const n=state.entries.length;
+  state.entries=state.entries.filter(e=>e.id!==id);save();return state.entries.length<n;}
+function recordCheck(kind,date){date=date||todayStr();
+  state.checks[date]=state.checks[date]||{};
+  state.checks[date][kind]=(state.checks[date][kind]||0)+1;save();
+  return checksOn(date);}
+function checksOn(date){const d=state.checks[date||todayStr()]||{};
+  return Object.values(d).reduce((a,b)=>a+b,0);}
+function checkStreak(today){return computeStreak(new Set(Object.keys(state.checks).filter(d=>checksOn(d)>0)),today||todayStr());}
+function recordDrill(kind,correct){
+  state.drills.total++;if(correct)state.drills.correct++;
+  const k=state.drills.byKind[kind]=state.drills.byKind[kind]||{correct:0,total:0};
+  k.total++;if(correct)k.correct++;save();
+  return {correct:state.drills.correct,total:state.drills.total,
+    accuracy:state.drills.total?state.drills.correct/state.drills.total:null};}
+function exportJSON(){return JSON.stringify({app:"lucid-dream-trainer",version:1,state},null,2);}
+function importJSON(text){try{const o=JSON.parse(text);const s=o.state||o;
+  if(!Array.isArray(s.entries))return {ok:false,error:"找不到 entries"};
+  state.entries=s.entries.filter(e=>!validateEntry(e));
+  if(s.checks)state.checks=s.checks;if(s.drills)state.drills=s.drills;
+  if(s.goal>=1)state.goal=s.goal;save();return {ok:true,count:state.entries.length};
+}catch(e){return {ok:false,error:"JSON 解析失敗"};}}
+function searchEntries(q){q=String(q||"").trim().toLowerCase();if(!q)return [...state.entries];
+  return state.entries.filter(e=>(e.title+" "+e.text+" "+e.signs.join(" ")).toLowerCase().includes(q));}
+
+/* ============ UI ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  document.querySelectorAll("section.panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+b.dataset.tab));
+}));
+const selectedSigns=new Set();
+$("signChips").innerHTML=SIGN_CATEGORIES.map(c=>
+  `<span class="note" style="align-self:center">${c.label}：</span>`+
+  c.examples.map(s=>`<button type="button" class="chip" data-sign="${esc(s)}">${esc(s)}</button>`).join("")
+).join("");
+$("signChips").addEventListener("click",e=>{const b=e.target.closest("[data-sign]");if(!b)return;
+  const s=b.dataset.sign;selectedSigns.has(s)?selectedSigns.delete(s):selectedSigns.add(s);
+  b.classList.toggle("on",selectedSigns.has(s));});
+$("palmSteps").innerHTML=TECHNIQUES.palm.map(s=>`<li>${esc(s)}</li>`).join("");
+$("quickChecks").innerHTML=QUICK_CHECKS.map(s=>`<button type="button" class="chip" data-quick="${esc(s)}">${esc(s)}</button>`).join("");
+$("quickChecks").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(!b)return;
+  recordCheck(b.dataset.quick);renderAll();});
+function checklist(el,steps){el.innerHTML=steps.map((s,i)=>
+  `<label class="check"><input type="checkbox" data-step="${i}"><span>${esc(s)}</span></label>`).join("");}
+checklist($("mildSteps"),TECHNIQUES.mild);
+checklist($("wbtbSteps"),TECHNIQUES.wbtb);
+
+/* drill flow factory: start -> look again -> judge */
+function wireDrill(kind,make,els){
+  let drill=null,phase="idle";
+  els.start.addEventListener("click",()=>{drill=make(Math.random);phase="seen";
+    els.face.textContent=drill.first;els.fb.textContent="看清楚了嗎？移開視線，再看一次。";
+    els.fb.className="feedback";els.look.disabled=false;els.same.disabled=els.diff.disabled=true;});
+  els.look.addEventListener("click",()=>{if(!drill||phase!=="seen")return;phase="judge";
+    els.face.textContent="👀 …";els.look.disabled=true;
+    setTimeout(()=>{els.face.textContent=drill.second;
+      els.same.disabled=els.diff.disabled=false;},650);});
+  const judge=saidChanged=>{if(!drill||phase!=="judge")return;phase="done";
+    const correct=saidChanged===drill.changed;
+    recordDrill(kind,correct);recordCheck(kind==="clock"?"時鐘重讀":"文字重讀");
+    els.fb.textContent=correct?(drill.changed?"答對了！它變了——夢裡發現這種變化，就是起疑的訊號。":"答對了，沒變。現實中文字通常很穩定。")
+      :(drill.changed?"其實它變了："+drill.first+" → "+drill.second+"。再練一次！":"其實沒變，是你看錯了——這正是要練習專注的原因。");
+    els.fb.className="feedback "+(correct?"ok":"bad");
+    els.same.disabled=els.diff.disabled=true;renderAll();};
+  els.same.addEventListener("click",()=>judge(false));
+  els.diff.addEventListener("click",()=>judge(true));
+}
+wireDrill("clock",makeClockDrill,{face:$("clockFace"),fb:$("clockFb"),start:$("btnClockStart"),
+  look:$("btnClockLook"),same:$("btnClockSame"),diff:$("btnClockDiff")});
+wireDrill("text",makeTextDrill,{face:$("textFace"),fb:$("textFb"),start:$("btnTextStart"),
+  look:$("btnTextLook"),same:$("btnTextSame"),diff:$("btnTextDiff")});
+$("btnPalm").addEventListener("click",()=>{state.palm++;recordCheck("手指穿掌");save();renderAll();});
+
+$("btnAddEntry").addEventListener("click",()=>{
+  const custom=$("fCustomSign").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  const r=addEntry({date:$("fDate").value,title:$("fTitle").value,text:$("fText").value,
+    lucid:$("fLucid").value==="1",vividness:+$("fVivid").value,
+    signs:[...selectedSigns,...custom]});
+  const fb=$("journalFb");
+  if(!r.ok){fb.textContent="⚠️ "+r.error;fb.className="feedback bad";return;}
+  fb.textContent="已儲存。"+(r.entry.lucid?"恭喜，這是一場清醒夢！🎉":"");
+  fb.className="feedback ok";
+  $("fTitle").value=$("fText").value=$("fCustomSign").value="";
+  selectedSigns.clear();
+  document.querySelectorAll("#signChips .chip.on").forEach(c=>c.classList.remove("on"));
+  renderAll();});
+$("fSearch").addEventListener("input",renderEntries);
+$("btnExport").addEventListener("click",()=>{
+  const blob=new Blob([exportJSON()],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="lucid-dream-journal.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);});
+$("btnImport").addEventListener("click",()=>$("fileImport").click());
+$("fileImport").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{const r=importJSON(t);const fb=$("journalFb");
+    fb.textContent=r.ok?`已匯入 ${r.count} 則夢境`:"⚠️ 匯入失敗："+r.error;
+    fb.className="feedback "+(r.ok?"ok":"bad");renderAll();});});
+$("btnGoal").addEventListener("click",()=>{const g=Math.min(100,Math.max(1,+$("fGoal").value||10));
+  state.goal=g;$("fGoal").value=g;save();renderAll();});
+$("btnWbtb").addEventListener("click",()=>{
+  const rows=wbtbTimes($("fBed").value,+$("fAwake").value);
+  $("wbtbOut").innerHTML=rows?`<table style="width:100%;border-collapse:collapse">
+    <tr><th align="left">先睡</th><th align="left">鬧鐘（起床）</th><th align="left">回床時間</th></tr>
+    ${rows.map(r=>`<tr><td>${r.sleepHours} 小時</td><td><b>${r.wake}</b></td><td>${r.backToBed}</td></tr>`).join("")}
+    </table><p class="note">跨午夜自動處理。建議先從 5.5–6 小時那組試起，並確保回床後還有足夠睡眠時間。</p>`
+    :"<p class='note'>請輸入正確的上床時間。</p>";});
+
+function renderEntries(){
+  const list=searchEntries($("fSearch").value)
+    .sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  $("entryList").innerHTML=list.length?list.map(e=>`<div class="entry">
+    <h4>${esc(e.title)}${e.lucid?'<span class="badge">清醒夢</span>':""}</h4>
+    <div class="meta">${e.date}・鮮明度 ${"★".repeat(e.vividness)}${"☆".repeat(5-e.vividness)}</div>
+    <p>${esc(e.text)||'<span class="note">（無內容）</span>'}</p>
+    <div>${e.signs.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
+    <button class="ghost" data-del="${esc(e.id)}">刪除</button></div>`).join("")
+    :'<p class="note">還沒有夢境紀錄。明早醒來，先別看手機，把記得的寫下來。</p>';
+}
+$("entryList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;
+  deleteEntry(b.dataset.del);renderAll();});
+function renderAll(){
+  const today=todayStr(),st=computeStats(state.entries,today);
+  const rc=checksOn(today),cs=checkStreak(today);
+  $("rcToday").textContent=rc;$("rcGoalStat").textContent=state.goal;
+  $("rcStreak").textContent=cs.current;
+  $("rcBar").style.width=Math.min(100,rc/state.goal*100)+"%";
+  const d=state.drills;
+  $("drillAcc").textContent=d.total?Math.round(d.correct/d.total*100)+"%":"—";
+  $("palmCount").textContent=state.palm?`累計完成 ${state.palm} 次`:"";
+  $("stTotal").textContent=st.total;$("stLucid").textContent=st.lucid;
+  $("stRate").textContent=st.lucidRate==null?"—":Math.round(st.lucidRate*100)+"%";
+  $("stVivid").textContent=st.avgVividness==null?"—":st.avgVividness.toFixed(1);
+  $("stStreak").textContent=st.currentStreak;$("stLongest").textContent=st.longestStreak;
+  $("stDays").textContent=st.days;$("stWeek").textContent=st.last7;
+  $("streakDots").textContent=st.last14.map(x=>x.has?"●":"○").join("");
+  const max=st.signs.length?st.signs[0].count:1;
+  $("signStats").innerHTML=st.signs.length?st.signs.slice(0,15).map(s=>
+    `<div class="signrow"><span>${esc(s.sign)}</span><div class="bar"><i style="width:${s.count/max*100}%"></i></div><span>${s.count} 次</span></div>`).join("")
+    :'<p class="note">記錄夢境並標上夢兆後，這裡會出現排行榜。</p>';
+  $("stRcTotal").textContent=Object.keys(state.checks).reduce((a,d)=>a+checksOn(d),0);
+  $("stRcDays").textContent=Object.keys(state.checks).filter(d=>checksOn(d)>0).length;
+  $("stDrill").textContent=d.total?d.correct+" / "+d.total:"—";
+  renderEntries();
+}
+load();
+$("fDate").value=todayStr();
+$("fGoal").value=state.goal;
+renderAll();
+
+window.__app={mulberry32,todayStr,parseDate,addDays,diffDays,fmtClock,
+  SIGN_CATEGORIES,ALL_SIGNS,SENTENCES,TECHNIQUES,QUICK_CHECKS,
+  makeClockDrill,makeTextDrill,mutateSentence,createEntry,validateEntry,
+  signCounts,computeStreak,computeStats,wbtbTimes,
+  state,addEntry,deleteEntry,recordCheck,checksOn,checkStreak,recordDrill,
+  exportJSON,importJSON,searchEntries,save,load,LS_KEY};
+</script>
+</body>
+</html>
